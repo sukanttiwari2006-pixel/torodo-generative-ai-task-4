@@ -1,0 +1,85 @@
+{
+  "min_transfer_minutes": 10,
+  "routes": [
+    {
+      "route": "R1",
+      "ends": [
+        "RJH",
+        "SML"
+      ],
+      "minutes": 15,
+      "vessels": [
+        "MV Shalik",
+        "MV Doyel"
+      ],
+      "seats": 80,
+      "two_wheeler_slots": 6
+    },
+    {
+      "route": "R2",
+      "ends": [
+        "RJH",
+        "KLC"
+      ],
+      "minutes": 20,
+      "vessels": [
+        "MV Machranga"
+      ],
+      "seats": 60,
+      "two_wheeler_slots": 4
+    },
+    {
+      "route": "R3",
+      "ends": [
+        "SML",
+        "DGP"
+      ],
+      "minutes": 35,
+      "vessels": [
+        "MV Kanakchampa"
+      ],
+      "seats": 50,
+      "two_wheeler_slots": 4
+    },
+    {
+      "route": "R4",
+      "ends": [
+        "KLC",
+        "RNB"
+      ],
+      "minutes": 30,
+      "vessels": [
+        "MV Bulbuli"
+      ],
+      "seats": 50,
+      "two_wheeler_slots": 3
+    },
+    {
+      "route": "R5",
+      "ends": [
+        "RJH",
+        "PHL"
+      ],
+      "minutes": 40,
+      "vessels": [
+        "MV Tuntuni",
+        "MV Kokil"
+      ],
+      "seats": 100,
+      "two_wheeler_slots": 8
+    },
+    {
+      "route": "R6",
+      "ends": [
+        "PHL",
+        "TMH"
+      ],
+      "minutes": 25,
+      "vessels": [
+        "MV Pankouri"
+      ],
+      "seats": 40,
+      "two_wheeler_slots": 2
+    }
+  ]
+}

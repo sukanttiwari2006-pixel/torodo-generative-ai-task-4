@@ -1,0 +1,43 @@
+{
+  "currency": "INR",
+  "adult": {
+    "R1": 10,
+    "R2": 12,
+    "R3": 18,
+    "R4": 15,
+    "R5": 20,
+    "R6": 12
+  },
+  "two_wheeler": {
+    "R1": 20,
+    "R2": 25,
+    "R3": 30,
+    "R4": 30,
+    "R5": 35,
+    "R6": 25
+  },
+  "bicycle": {
+    "R1": 5,
+    "R2": 5,
+    "R3": 8,
+    "R4": 8,
+    "R5": 10,
+    "R6": 5
+  },
+  "rules": {
+    "student": "Half the adult fare, rounded up to the next rupee. Valid Monday to Saturday only, and not on listed holidays. Student ID needed on board.",
+    "senior": "Passengers aged 60 or over pay half the adult fare, rounded up, on every day.",
+    "child_under_5": "Free. At most 2 free children per paying passenger.",
+    "night_surcharge": "Rs 5 extra per paying passenger on departures at or after 19:00."
+  },
+  "holidays": [
+    {
+      "date": "2027-01-14",
+      "name": "Makar Sankranti"
+    },
+    {
+      "date": "2027-01-26",
+      "name": "Republic Day"
+    }
+  ]
+}

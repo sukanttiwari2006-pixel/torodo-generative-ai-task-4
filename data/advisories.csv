@@ -1,0 +1,18 @@
+date,route,status,from_time,to_time,delay_minutes,restriction,note
+2027-01-11,R4,restricted,00:00,23:59,,no_two_wheelers,Low water at the Ranibagan ramp. Two-wheelers are not carried.
+2027-01-12,R4,restricted,00:00,23:59,,no_two_wheelers,Low water at the Ranibagan ramp. Two-wheelers are not carried.
+2027-01-12,R5,delayed,06:00,09:00,40,,Dense fog on the lower river
+2027-01-13,ALL,delayed,06:00,08:30,25,,Fog across the river
+2027-01-13,R4,restricted,00:00,23:59,,no_two_wheelers,Low water at the Ranibagan ramp. Two-wheelers are not carried.
+2027-01-14,R4,restricted,00:00,23:59,,no_two_wheelers,Low water at the Ranibagan ramp. Two-wheelers are not carried.
+2027-01-14,R6,suspended,16:00,23:59,,,Crowd control for the Sankranti fair at Teenmohana
+2027-01-15,R3,suspended,00:00,23:59,,,Dredging work near Dighirpar
+2027-01-15,R4,restricted,00:00,23:59,,no_two_wheelers,Low water at the Ranibagan ramp. Two-wheelers are not carried.
+2027-01-16,R4,restricted,00:00,23:59,,no_two_wheelers,Low water at the Ranibagan ramp. Two-wheelers are not carried.
+16/01/2027,r3 ,suspended,00:00,23:59,,,Dredging work near Dighirpar
+2027-01-17,R3,suspended,00:00,23:59,,,Dredging work near Dighirpar
+2027-01-17,R4,restricted,00:00,23:59,,no_two_wheelers,Low water at the Ranibagan ramp. Two-wheelers are not carried.
+2027-01-18,R4,restricted,00:00,23:59,,no_two_wheelers,Low water at the Ranibagan ramp. Two-wheelers are not carried.
+2027-01-19,R1,delayed,12:00,14:00,15,,Engine check on one vessel
+2027-01-19,R4,restricted,00:00,23:59,,no_two_wheelers,Low water at the Ranibagan ramp. Two-wheelers are not carried.
+2027-01-20,R4,restricted,00:00,23:59,,no_two_wheelers,Low water at the Ranibagan ramp. Two-wheelers are not carried.

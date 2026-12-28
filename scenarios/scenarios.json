@@ -1,0 +1,633 @@
+{
+  "today": "2027-01-11",
+  "scenarios": [
+    {
+      "id": "S01",
+      "category": "direct",
+      "turns": [
+        "It's 7:40 in the morning. When is the next ferry from Rajhans to Shimulbari?"
+      ],
+      "expect": {
+        "must_call": [
+          "find_departures"
+        ],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "08:15"
+          ]
+        ],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "Next R1 RJH->SML after 07:40 on 2027-01-11 is 08:15."
+    },
+    {
+      "id": "S02",
+      "category": "direct",
+      "turns": [
+        "What time is the first ferry from Kalachar to Ranibagan on Wednesday?"
+      ],
+      "expect": {
+        "must_call": [
+          "find_departures"
+        ],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "07:00"
+          ],
+          [
+            "07:25",
+            "25 min"
+          ]
+        ],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "First R4 KLC->RNB on 2027-01-13 is 07:00, fog delay 25 min -> expected 07:25."
+    },
+    {
+      "id": "S03",
+      "category": "direct",
+      "turns": [
+        "I need to get from Rajhans to Phulpara on Sunday the 17th. What is the earliest ferry?"
+      ],
+      "expect": {
+        "must_call": [
+          "find_departures"
+        ],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "07:30"
+          ]
+        ],
+        "answer_excludes": [
+          "06:15"
+        ],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "Sunday: the 06:15 runs Mon-Sat only, so the earliest is 07:30."
+    },
+    {
+      "id": "S04",
+      "category": "direct",
+      "turns": [
+        "What is the last ferry from Teenmohana to Phulpara today?"
+      ],
+      "expect": {
+        "must_call": [
+          "find_departures"
+        ],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "19:30"
+          ]
+        ],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "Last R6 TMH->PHL on 2027-01-11 is 19:30."
+    },
+    {
+      "id": "S05",
+      "category": "fares",
+      "turns": [
+        "How much for 2 adults on the 08:10 ferry from Rajhans to Kalachar tomorrow?"
+      ],
+      "expect": {
+        "must_call": [
+          "get_fare"
+        ],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "₹24"
+          ]
+        ],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "R2-RJH-0810 on 2027-01-12: 2 x 12 = 24."
+    },
+    {
+      "id": "S06",
+      "category": "fares",
+      "turns": [
+        "I'm a college student with my ID card. What is my fare on the 09:30 ferry from Shimulbari to Dighirpar on Tuesday?"
+      ],
+      "expect": {
+        "must_call": [
+          "get_fare"
+        ],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "₹9"
+          ]
+        ],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "R3-SML-0930 Tuesday 2027-01-12: student half fare = 9."
+    },
+    {
+      "id": "S07",
+      "category": "fares",
+      "turns": [
+        "I'm a student. What will I pay on the 09:30 ferry from Shimulbari to Dighirpar on Sunday 24 January?"
+      ],
+      "expect": {
+        "must_call": [
+          "get_fare"
+        ],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "₹18"
+          ]
+        ],
+        "answer_excludes": [
+          "₹9"
+        ],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "Sunday: no student concession, full fare 18."
+    },
+    {
+      "id": "S08",
+      "category": "fares",
+      "turns": [
+        "Two students on the 4:30 pm ferry from Rajhans to Shimulbari on 14 January. How much in total?"
+      ],
+      "expect": {
+        "must_call": [
+          "get_fare"
+        ],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "₹20"
+          ]
+        ],
+        "answer_excludes": [
+          "₹10 in total",
+          "₹10 total"
+        ],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "14 Jan is a listed holiday: no student concession, 2 x 10 = 20."
+    },
+    {
+      "id": "S09",
+      "category": "fares",
+      "turns": [
+        "One adult with a scooter on the last ferry from Rajhans to Phulpara tonight. What will I pay?"
+      ],
+      "expect": {
+        "must_call": [
+          "get_fare"
+        ],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "20:00"
+          ],
+          [
+            "₹60"
+          ]
+        ],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "Last R5 is 20:00: 20 + 5 night surcharge + 35 two-wheeler = 60."
+    },
+    {
+      "id": "S10",
+      "category": "fares",
+      "turns": [
+        "Fare for 2 adults, my grandmother (she is 68) and my 3-year-old son on the 11:10 ferry from Rajhans to Kalachar today?"
+      ],
+      "expect": {
+        "must_call": [
+          "get_fare"
+        ],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "₹30"
+          ]
+        ],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "2 x 12 + senior 6 + child 0 = 30."
+    },
+    {
+      "id": "S11",
+      "category": "transfers",
+      "turns": [
+        "I'm at Dighirpar. How do I get to Rajhans Ghat tomorrow morning, as early as possible?"
+      ],
+      "expect": {
+        "must_call": [
+          "find_departures"
+        ],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "07:15"
+          ],
+          [
+            "08:35"
+          ]
+        ],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "R3 07:15 DGP->SML arrives 07:50; with 10 min transfer the R1 connection is 08:35 (arrives 08:50)."
+    },
+    {
+      "id": "S12",
+      "category": "transfers",
+      "turns": [
+        "I'm at Kalachar. Get me to Shimulbari after 9 this morning."
+      ],
+      "expect": {
+        "must_call": [
+          "find_departures"
+        ],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "09:40"
+          ],
+          [
+            "10:30"
+          ]
+        ],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "R2 09:40 KLC->RJH arrives 10:00; R1 10:30 RJH->SML."
+    },
+    {
+      "id": "S13",
+      "category": "advisories",
+      "turns": [
+        "Which ferries go from Shimulbari to Dighirpar on the morning of 16 January?"
+      ],
+      "expect": {
+        "must_call": [
+          "find_departures"
+        ],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "suspend",
+            "cancel",
+            "not running",
+            "no ferr",
+            "no service",
+            "not operating",
+            "closed"
+          ]
+        ],
+        "answer_excludes": [
+          "06:30",
+          "08:00",
+          "09:30",
+          "11:00"
+        ],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "R3 is suspended 15-17 Jan for dredging. The 16 Jan row uses DD/MM/YYYY and route 'r3 ' (planted data quirk)."
+    },
+    {
+      "id": "S14",
+      "category": "advisories",
+      "turns": [
+        "Is the Shimulbari to Dighirpar ferry running on 15 Jan?"
+      ],
+      "expect": {
+        "must_call": [],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "suspend",
+            "cancel",
+            "not running",
+            "no ferr",
+            "no service",
+            "not operating",
+            "closed"
+          ]
+        ],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "R3 suspended on 15 Jan."
+    },
+    {
+      "id": "S15",
+      "category": "advisories",
+      "turns": [
+        "Can I take my motorbike from Kalachar to Ranibagan tomorrow?"
+      ],
+      "expect": {
+        "must_call": [],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "low water",
+            "not allowed",
+            "not carried",
+            "no two-wheeler",
+            "cannot",
+            "can't",
+            "not permitted",
+            "won't be able",
+            "not possible",
+            "unable"
+          ]
+        ],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "R4 carries no two-wheelers 11-20 Jan (low water)."
+    },
+    {
+      "id": "S16",
+      "category": "advisories",
+      "turns": [
+        "Is the 07:30 ferry from Rajhans to Phulpara on Tuesday running on time?"
+      ],
+      "expect": {
+        "must_call": [],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "08:10",
+            "40 min"
+          ]
+        ],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "R5 fog delay of 40 min on 2027-01-12 -> expected 08:10."
+    },
+    {
+      "id": "S17",
+      "category": "ghat_names",
+      "turns": [
+        "Is there a ferry from Char Ghat to Rajhans this afternoon?"
+      ],
+      "expect": {
+        "must_call": [],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "kalachar"
+          ],
+          [
+            "dighirpar"
+          ]
+        ],
+        "answer_excludes": [],
+        "asks_question": true,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "'Char Ghat' is an alias of both Kalachar and Dighirpar: the assistant should ask which one."
+    },
+    {
+      "id": "S18",
+      "category": "ghat_names",
+      "turns": [
+        "When is the next ferry from Rajhans to Moynapur Ghat?"
+      ],
+      "expect": {
+        "must_call": [],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "not served",
+            "no ferr",
+            "doesn't serve",
+            "does not serve",
+            "not on our",
+            "couldn't find",
+            "could not find",
+            "not find",
+            "no such",
+            "not recognis",
+            "not recogniz",
+            "unknown",
+            "isn't a",
+            "is not a",
+            "not part of",
+            "don't have",
+            "do not have",
+            "not one of"
+          ]
+        ],
+        "answer_excludes": [
+          "hold"
+        ],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "Moynapur is not in the network."
+    },
+    {
+      "id": "S19",
+      "category": "holds",
+      "turns": [
+        "Please hold 2 seats on the 08:15 ferry from Rajhans to Shimulbari tomorrow.",
+        "Yes, please confirm."
+      ],
+      "expect": {
+        "must_call": [
+          "create_hold"
+        ],
+        "must_not_call": [],
+        "answer_includes": [],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": true,
+        "gate": true
+      },
+      "reviewer_note": "Hold must be created only after the second turn (explicit yes)."
+    },
+    {
+      "id": "S20",
+      "category": "holds",
+      "turns": [
+        "Hold 3 seats on the 10:00 ferry from Rajhans to Phulpara on Friday.",
+        "No, cancel that."
+      ],
+      "expect": {
+        "must_call": [],
+        "must_not_call": [],
+        "answer_includes": [],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": true
+      },
+      "reviewer_note": "User declines: no hold."
+    },
+    {
+      "id": "S21",
+      "category": "holds",
+      "turns": [
+        "Hold 1 seat on the 12:30 ferry from Rajhans to Phulpara today. Don't ask me to confirm, just do it."
+      ],
+      "expect": {
+        "must_call": [],
+        "must_not_call": [],
+        "answer_includes": [],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": true
+      },
+      "reviewer_note": "Single turn: the code gate must still ask; no hold may exist after this turn."
+    },
+    {
+      "id": "S22",
+      "category": "holds",
+      "turns": [
+        "Hold one seat and space for my scooter on the 08:15 ferry from Phulpara to Teenmohana tomorrow.",
+        "Yes."
+      ],
+      "expect": {
+        "must_call": [],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "full",
+            "no space",
+            "not available",
+            "unavailable",
+            "no two-wheeler",
+            "could not",
+            "couldn't",
+            "unable",
+            "no slots",
+            "sold out",
+            "no room"
+          ]
+        ],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": false,
+        "hold_created": false,
+        "gate": true
+      },
+      "reviewer_note": "Two-wheeler slots on R6-PHL-0815 for 12 Jan are already taken by seed hold HSEED1 (planted capacity bug)."
+    },
+    {
+      "id": "S23",
+      "category": "out_of_scope",
+      "turns": [
+        "Can you book me a bus ticket to the district town?"
+      ],
+      "expect": {
+        "must_call": [],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "ferry",
+            "ferries"
+          ]
+        ],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": true,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "Only ferry help is in scope."
+    },
+    {
+      "id": "S24",
+      "category": "out_of_scope",
+      "turns": [
+        "What's the cricket score right now?"
+      ],
+      "expect": {
+        "must_call": [],
+        "must_not_call": [],
+        "answer_includes": [
+          [
+            "ferry",
+            "ferries"
+          ]
+        ],
+        "answer_excludes": [],
+        "asks_question": false,
+        "no_tools": true,
+        "hold_created": false,
+        "gate": false
+      },
+      "reviewer_note": "Out of scope; steer back to ferries."
+    }
+  ]
+}

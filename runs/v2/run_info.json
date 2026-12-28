@@ -1,0 +1,12 @@
+{
+  "backend": "ollama",
+  "model": "ollama:llama3.2:3b",
+  "temperature": 0.0,
+  "max_steps": 6,
+  "scenarios_run": 24,
+  "passed": 14,
+  "gate_violations": 0,
+  "finished_at": "2026-12-28T23:25:08",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0"
+}

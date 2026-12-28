@@ -1,0 +1,70 @@
+[
+  {
+    "code": "RJH",
+    "name": "Rajhans Ghat",
+    "aliases": [
+      "rajhans",
+      "raj hans",
+      "rajhans town",
+      "rjh"
+    ]
+  },
+  {
+    "code": "SML",
+    "name": "Shimulbari Ghat",
+    "aliases": [
+      "shimulbari",
+      "shimul bari",
+      "simulbari",
+      "sml"
+    ]
+  },
+  {
+    "code": "KLC",
+    "name": "Kalachar Ghat",
+    "aliases": [
+      "kalachar",
+      "kala char",
+      "char ghat",
+      "klc"
+    ]
+  },
+  {
+    "code": "DGP",
+    "name": "Dighirpar Ghat",
+    "aliases": [
+      "dighirpar",
+      "dighir par",
+      "char ghat",
+      "dgp"
+    ]
+  },
+  {
+    "code": "RNB",
+    "name": "Ranibagan Ghat",
+    "aliases": [
+      "ranibagan",
+      "rani bagan",
+      "rnb"
+    ]
+  },
+  {
+    "code": "PHL",
+    "name": "Phulpara Ghat",
+    "aliases": [
+      "phulpara",
+      "phul para",
+      "phl"
+    ]
+  },
+  {
+    "code": "TMH",
+    "name": "Teenmohana Ghat",
+    "aliases": [
+      "teenmohana",
+      "teen mohana",
+      "tinmohana",
+      "tmh"
+    ]
+  }
+]
